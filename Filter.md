@@ -40,8 +40,21 @@ echo $book->getCategory()->name;
 ```
 
 ---
+
+### ::findBy();
+Argument: ($column :_string_, $operator :_string_, $keyword :_string_, $reversed :_bool_, $limit :_int_)<br/>
+Return: OOB Object
+
+```php
+$categories = \MyProject\Model\Category::findBy('name', '=', 'science');
+foreach ($categories as $category) {
+    echo $category->name;
+}
+```
+
+---
 ### ::findLike();
-Argument: ($column :_string_, $keyword :_string_)
+Argument: ($column :_string_, $keyword :_string_, $reversed :_bool_, $limit :_int_)
 Return: OOB Object
 It's will find item with
 
@@ -54,20 +67,6 @@ foreach ($categories as $category) {
 Output: of 'di' : Encyclope**di**as, **Di**ctionaries, **Di**aries,<br/>
 Output of 'di%' : **Di**ctionaries, **Di**aries,<br/>
 Output of '%di' : 
-
----
-
-### ::findBy();
-Argument: ($column :_string_, $expression :_string_, $keyword :_string_)<br/>
-Return: OOB Object
-
-```php
-$categories = \MyProject\Model\Category::findBy('name', '=', 'science');
-foreach ($categories as $category) {
-    echo $category->name;
-}
-```
-
 
 ---
 
