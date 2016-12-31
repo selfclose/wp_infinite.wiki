@@ -17,15 +17,49 @@ Author:      selfclose
 Author URI:  https://selfclose.github.com/
 
 This is another description.
-
 */
+
 ```
 
-* Use command line locate your plugin folder
+And then We have 2 choice...
+- If use composer : create composer.json file.
+```json
+{
+  "repositories": [
+    {
+      "type": "vcs",
+      "url": "https://github.com/selfclose/wp_infinite"
+    }
+  ],
+  "require-dev": {
+    "selfclose/wp_infinite": "dev-master"
+  }
+}
+```
+* Next use command line locate your plugin folder and install
+```bash
+$ cd wp-content/plugins/{your plugin name}/
+$ composer install
+```
+
+and require autoloader in your plugin index file 
+
+* (use composer autoloader)
+```php
+require_once __DIR__ . '/vendor/autoload.php';
+```
+
+* don't use composer _(use our autoloader)_
+```php
+require_once __DIR__ . '/wp_infinite/autoload.php';
+```
+
+---
+
 
 * run composer install
-```javascript
-composer install
+```bash
+$ composer install
 ```
 
 
